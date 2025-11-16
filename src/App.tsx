@@ -1,35 +1,25 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./App.css";
+import { useQuery } from "@tanstack/react-query";
+import { getWeather } from "./api";
+import DailyForecast from "./components/cards/DailyForecast";
+import HourlyForecast from "./components/cards/HourlyForecast";
+import CurrentWeather from "./components/cards/CurrentWeather";
+import AdditionalInfo from "./components/cards/AdditionalInfo";
 
 function App() {
-  const [count, setCount] = useState(0)
+    const { data } = useQuery({
+        queryKey: ["weather"],
+        queryFn: () => getWeather({ lat: 51.5074, lon: -0.1278 }),
+    });
 
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    return (
+        <div className="flex flex-col gap-4">
+            <CurrentWeather coords={{ lat: 51.5074, lon: -0.1278 }} />
+            <HourlyForecast coords={{ lat: 51.5074, lon: -0.1278 }} />
+            <DailyForecast coords={{ lat: 51.5074, lon: -0.1278 }} />
+            <AdditionalInfo coords={{ lat: 51.5074, lon: -0.1278 }} />
+        </div>
+    );
 }
 
-export default App
+export default App;
