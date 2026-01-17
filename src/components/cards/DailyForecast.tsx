@@ -17,11 +17,11 @@ export default function DailyForecast({ coords }: Props) {
     return (
         <Card
             title="Daily Forecast"
-            childrenClassName="flex flex-col gap-4"
+            childrenClassName="flex flex-col gap-3 sm:gap-4"
         >
             {data?.daily.map((day) => (
-                <div key={day.dt} className="flex justify-between">
-                    <p className="w-9">
+                <div key={day.dt} className="flex justify-between gap-2 sm:gap-4 text-sm sm:text-base">
+                    <p className="w-8 sm:w-9">
                         {new Date(day.dt * 1000).toLocaleDateString(undefined, {
                             weekday: "short",
                         })}

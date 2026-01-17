@@ -22,7 +22,7 @@ export default function AdditionalInfo({ coords }: Props) {
     return (
         <Card
             title="Additional Weather Info"
-            childrenClassName="grid grid-cols-1 gap-8"
+            childrenClassName="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6"
         >
             {rows.map(({ label, value, Icon }) => (
                 <div className="flex justify-between" key={value}>

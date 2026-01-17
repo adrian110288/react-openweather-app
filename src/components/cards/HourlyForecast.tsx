@@ -16,12 +16,12 @@ export default function HourlyForecast({ coords }: Props) {
     return (
         <Card
             title="Hourly Forecast (48 Hours)"
-            childrenClassName="flex gap-6 overflow-x-scroll"
+            childrenClassName="flex gap-3 sm:gap-4 md:gap-6 overflow-x-scroll"
         >
             {data.hourly.map((hour) => (
                 <div
                     key={hour.dt}
-                    className="flex flex-col gap-2 items-center p-2"
+                    className="flex flex-col gap-2 items-center p-1 sm:p-2"
                 >
                     <p className="whitespace-nowrap">
                         {new Date(hour.dt * 1000).toLocaleTimeString(

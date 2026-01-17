@@ -17,11 +17,11 @@ export default function Card({
     return (
         <div
             className={clsx(
-                "p-4 rounded-xl bg-linear-to-br from-card to-card/60 shadow-md flex flex-col gap-4 border dark:border-none",
+                "w-full p-3 sm:p-4 rounded-xl bg-linear-to-br from-card to-card/60 shadow-md flex flex-col gap-3 sm:gap-4 border dark:border-none",
                 className
             )}
         >
-            <h2 className="text-2xl font-semibold">{title}</h2>
+            <h2 className="text-xl sm:text-2xl font-semibold">{title}</h2>
             <div
                 className={clsx(
                     childrenClassName,

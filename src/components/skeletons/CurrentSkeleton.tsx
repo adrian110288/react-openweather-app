@@ -1,7 +1,7 @@
-import Card from "../cards/Card"
-import { Skeleton } from "../ui/skeleton"
+import Card from "../cards/Card";
+import { Skeleton } from "../ui/skeleton";
 
-type Props = {}
+type Props = {};
 
 export default function CurrentSkeleton({}: Props) {
   return (
@@ -34,5 +34,5 @@ export default function CurrentSkeleton({}: Props) {
         </div>
       </div>
     </Card>
-  )
+  );
 }
